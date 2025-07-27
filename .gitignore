@@ -1,0 +1,33 @@
+# Node.js and TypeScript
+node_modules
+/dist
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+yarn-debug.log*
+yarn-error.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Misc
+.DS_Store
+.env
+
+# npm
+package-lock.json
+
+# Editor directories and files
+.idea
+.vscode
+*.sublime-project
+*.sublime-workspace
+
+# Docker
+node_modules
+*.log
+Dockerfile
+docker-compose.yml
+
