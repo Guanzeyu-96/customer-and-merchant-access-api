@@ -17,7 +17,7 @@ if [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
     fi
     
     # 清理数据库
-    docker-compose run --rm flyway clean
+    docker-compose run --rm flyway -configFiles=/flyway/conf/flyway-docker.conf clean
     
     if [ $? -eq 0 ]; then
         echo "✅ 数据库清理完成！"

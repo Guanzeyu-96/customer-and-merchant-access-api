@@ -5,8 +5,7 @@
   "scripts": {
     "start": "ts-node src/index.ts",
     "dev": "nodemon src/index.ts",
-    "build": "tsc",
-    "help": "./auto/help"
+    "build": "tsc"
   },
   "keywords": [],
   "author": "",

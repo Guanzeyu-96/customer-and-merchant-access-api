@@ -12,4 +12,4 @@ if ! docker-compose ps db | grep -q "Up"; then
 fi
 
 # 查看迁移信息
-docker-compose run --rm flyway info
+docker-compose run --rm flyway -configFiles=/flyway/conf/flyway-docker.conf info

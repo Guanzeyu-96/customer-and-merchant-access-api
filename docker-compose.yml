@@ -37,8 +37,8 @@ services:
       - DB_PASSWORD=password
       - DB_NAME=testdb
     depends_on:
-      - flyway
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   db_data:

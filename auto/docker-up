@@ -1,9 +1,11 @@
 #!/bin/bash
 
-# Docker 启动脚本
-echo "🚀 启动 Docker 服务..."
+# Docker 启动脚本 - 启动 app 容器
+echo "🚀 启动 app 容器（包含依赖服务）..."
 
-# 构建并启动所有服务
-docker-compose up --build
+# 构建并启动 app 容器（会自动启动依赖的 db 和 flyway 服务）
+docker-compose down --remove-orphans
+docker-compose run --rm flyway
+docker-compose up --build app
 
-echo "✅ Docker 服务已启动！"
+echo "✅ app 容器已启动！"

@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# 数据库迁移修复脚本
+echo "🔧 修复数据库迁移校验和..."
+
+# 检查数据库服务是否运行
+if ! docker-compose ps db | grep -q "Up"; then
+    echo "⚠️ 数据库服务未运行，正在启动数据库..."
+    docker-compose up -d db
+    echo "⏳ 等待数据库启动..."
+    sleep 10
+fi
+
+# 运行 flyway repair
+docker-compose run --rm flyway -configFiles=/flyway/conf/flyway-docker.conf repair
+
+if [ $? -eq 0 ]; then
+    echo "✅ 数据库迁移修复完成！"
+else
+    echo "❌ 数据库迁移修复失败！"
+    exit 1
+fi

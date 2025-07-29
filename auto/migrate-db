@@ -12,7 +12,7 @@ if ! docker-compose ps db | grep -q "Up"; then
 fi
 
 # 运行数据库迁移
-docker-compose run --rm flyway migrate
+docker-compose run --rm flyway -configFiles=/flyway/conf/flyway-docker.conf migrate
 
 if [ $? -eq 0 ]; then
     echo "✅ 数据库迁移完成！"

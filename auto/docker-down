@@ -1,9 +1,0 @@
-#!/bin/bash
-
-# Docker 停止脚本
-echo "🛑 停止 Docker 服务..."
-
-# 停止并移除容器
-docker-compose down
-
-echo "✅ Docker 服务已停止！"
