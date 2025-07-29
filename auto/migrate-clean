@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# 数据库清理脚本（危险操作）
+echo "⚠️ 数据库清理操作（将删除所有数据）"
+echo "确定要继续吗？(y/N)"
+read -r response
+
+if [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
+    echo "🧹 清理数据库..."
+    
+    # 检查数据库服务是否运行
+    if ! docker-compose ps db | grep -q "Up"; then
+        echo "⚠️ 数据库服务未运行，正在启动数据库..."
+        docker-compose up -d db
+        echo "⏳ 等待数据库启动..."
+        sleep 10
+    fi
+    
+    # 清理数据库
+    docker-compose run --rm flyway clean
+    
+    if [ $? -eq 0 ]; then
+        echo "✅ 数据库清理完成！"
+    else
+        echo "❌ 数据库清理失败！"
+        exit 1
+    fi
+else
+    echo "❌ 操作已取消"
+fi

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# Docker 日志查看脚本
+echo "📋 查看 Docker 服务日志..."
+
+# 如果提供了服务名参数，查看特定服务的日志
+if [ $# -eq 1 ]; then
+    echo "📋 查看 $1 服务日志..."
+    docker-compose logs -f "$1"
+else
+    echo "📋 查看所有服务日志..."
+    docker-compose logs -f
+fi

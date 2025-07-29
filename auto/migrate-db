@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# 数据库迁移脚本
+echo "🗄️ 运行数据库迁移..."
+
+# 检查数据库服务是否运行
+if ! docker-compose ps db | grep -q "Up"; then
+    echo "⚠️ 数据库服务未运行，正在启动数据库..."
+    docker-compose up -d db
+    echo "⏳ 等待数据库启动..."
+    sleep 10
+fi
+
+# 运行数据库迁移
+docker-compose run --rm flyway migrate
+
+if [ $? -eq 0 ]; then
+    echo "✅ 数据库迁移完成！"
+else
+    echo "❌ 数据库迁移失败！"
+    exit 1
+fi

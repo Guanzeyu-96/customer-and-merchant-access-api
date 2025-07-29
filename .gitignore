@@ -24,10 +24,3 @@ package-lock.json
 .vscode
 *.sublime-project
 *.sublime-workspace
-
-# Docker
-node_modules
-*.log
-Dockerfile
-docker-compose.yml
-

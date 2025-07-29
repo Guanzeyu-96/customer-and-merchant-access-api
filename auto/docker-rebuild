@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Docker 重建脚本
+echo "🔄 重建 Docker 服务..."
+
+# 停止服务
+echo "🛑 停止现有服务..."
+docker-compose down
+
+# 重新构建并启动服务
+echo "🚀 重新构建并启动服务..."
+docker-compose up --build -d
+
+echo "✅ Docker 服务重建完成！"
+echo "📝 使用 './auto/docker-logs' 查看日志"

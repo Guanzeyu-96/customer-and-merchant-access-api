@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Docker 启动脚本
+echo "🚀 启动 Docker 服务..."
+
+# 构建并启动所有服务
+docker-compose up --build
+
+echo "✅ Docker 服务已启动！"

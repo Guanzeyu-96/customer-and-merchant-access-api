@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Docker 后台启动脚本
+echo "🚀 后台启动 Docker 服务..."
+
+# 构建并在后台启动所有服务
+docker-compose up --build -d
+
+echo "✅ Docker 服务已在后台启动！"
+echo "📝 使用 'docker-compose logs -f' 查看日志"
+echo "📝 使用 './auto/docker-down' 停止服务"
