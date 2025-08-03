@@ -1,5 +1,5 @@
 {
-  "name": "demo_project",
+  "name": "customer_and_merchant_access_api",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -7,10 +7,10 @@
     "dev": "nodemon src/index.ts",
     "build": "tsc"
   },
-  "keywords": [],
+  "keywords": ["api", "customer", "merchant", "access", "evaluation"],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Customer and Merchant Access Evaluation API - RESTful API for managing customer and supplier project evaluations",
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.18.2",

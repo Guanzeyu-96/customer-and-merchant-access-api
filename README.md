@@ -1,6 +1,6 @@
-# Demo Project
+# Customer and Merchant Access API
 
-一个使用 TypeScript、Express 和 MySQL 的示例项目，使用 Docker Compose 和 Flyway 进行数据库迁移。
+客户和商户准入评估API系统，使用 TypeScript、Express 和 MySQL 构建，提供项目管理和评估功能，使用 Docker Compose 和 Flyway 进行数据库迁移。
 
 ## 快速开始
 

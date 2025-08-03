@@ -20,7 +20,8 @@ app.use('/api', apiRoutes);
 // 根路径
 app.get('/', (req, res) => {
   res.json({
-    message: 'Project Management API',
+    message: 'Customer and Merchant Access API',
+    description: 'RESTful API for managing customer and supplier project evaluations',
     version: '1.0.0',
     endpoints: {
       'GET /api/projects': '获取项目列表',

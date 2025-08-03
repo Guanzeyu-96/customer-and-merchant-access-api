@@ -1,8 +1,8 @@
-# Project Management API Documentation
+# Customer and Merchant Access API Documentation
 
 ## 概述
 
-项目管理系统的RESTful API，提供项目的查询和创建功能。
+客户和商户准入评估API系统的RESTful API，提供项目管理和评估功能。
 
 ## 基础信息
 
