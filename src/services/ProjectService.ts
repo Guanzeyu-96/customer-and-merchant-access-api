@@ -39,7 +39,7 @@ export class ProjectService {
     
     // 查询项目列表
     const query = `
-      SELECT project_id, name, chain_info, agent, company_name, type, stage, created_at, updated_at 
+      SELECT project_id, name, chain_info, agent, company_name, type, stage, enter_evaluations_total_score, enter_evaluations_grade, created_at, updated_at
       FROM projects 
       ${whereClause}
       ORDER BY created_at DESC 
@@ -57,7 +57,7 @@ export class ProjectService {
   // 根据ID查询单个项目
   static async getProjectById(projectId: number): Promise<Project | null> {
     const query = `
-      SELECT project_id, name, chain_info, agent, company_name, type, stage, created_at, updated_at 
+      SELECT project_id, name, chain_info, agent, company_name, type, stage, enter_evaluations_total_score, enter_evaluations_grade, created_at, updated_at
       FROM projects 
       WHERE project_id = ?
     `;

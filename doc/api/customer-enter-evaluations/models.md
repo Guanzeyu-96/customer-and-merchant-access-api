@@ -17,8 +17,6 @@
 | `product_standard_compliance` | INT | NULL | 产品标准合规评分 |
 | `market_inquiry` | INT | NULL | 市场询价评分 |
 | `property_rights` | INT | NULL | 财产权利评分 |
-| `total_score` | INT | NULL | 总分（自动计算） |
-| `grade` | CHAR(1) | NULL | 等级：A/B/C/D（自动计算） |
 | `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
 | `updated_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
 
@@ -38,8 +36,6 @@ interface CustomerEnterEvaluation {
   product_standard_compliance?: number; // 产品标准合规评分
   market_inquiry?: number;           // 市场询价评分
   property_rights?: number;          // 财产权利评分
-  total_score?: number;              // 总分
-  grade?: 'A' | 'B' | 'C' | 'D';     // 等级
   created_at?: Date;
   updated_at?: Date;
 }
@@ -78,8 +74,6 @@ interface UpsertCustomerEnterEvaluationRequest {
   "product_standard_compliance": 9,
   "market_inquiry": 8,
   "property_rights": 9,
-  "total_score": 85,
-  "grade": "B",
   "created_at": "2025-08-03T08:20:37.000Z",
   "updated_at": "2025-08-03T08:22:37.000Z"
 }
@@ -118,14 +112,18 @@ interface UpsertCustomerEnterEvaluationRequest {
 - `market_inquiry`: 市场询价评分
 - `property_rights`: 财产权利评分
 
-#### 自动计算字段
+#### 业务逻辑说明
 
-- `total_score`: 所有评分字段的总和
-- `grade`: 根据总分自动计算的等级
+在创建或更新评估记录时，系统会自动计算总分和等级，并将结果存储在 `projects` 表中：
+
+- **总分计算**: 所有评分字段的总和
+- **等级计算**: 根据总分自动计算
   - A级：> 90分
   - B级：75-90分
   - C级：60-75分
   - D级：< 60分
+
+总分和等级存储在 `projects` 表的 `enter_evaluations_total_score` 和 `enter_evaluations_grade` 字段中。
 
 ### 验证规则
 

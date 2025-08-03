@@ -6,6 +6,8 @@ export interface Project {
   company_name: string;
   type: 'customer' | 'supplier';
   stage: number;
+  enter_evaluations_total_score?: number;
+  enter_evaluations_grade?: 'A' | 'B' | 'C' | 'D';
   created_at?: Date;
   updated_at?: Date;
 }

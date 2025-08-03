@@ -10,8 +10,6 @@ export interface CustomerEnterEvaluation {
   product_standard_compliance?: number; // 产品标准合规评分
   market_inquiry?: number; // 市场询价评分
   property_rights?: number; // 财产权利评分
-  total_score?: number; // 总分
-  grade?: 'A' | 'B' | 'C' | 'D'; // 等级
   created_at?: Date;
   updated_at?: Date;
 }

@@ -13,6 +13,8 @@
 | `company_name` | VARCHAR(255) | NOT NULL | 企业名称 |
 | `type` | ENUM('customer', 'supplier') | NOT NULL | 项目类型 |
 | `stage` | INT | NOT NULL, DEFAULT 0 | 当前项目流程进度 |
+| `enter_evaluations_total_score` | INT | NULL | 进入评估总分 |
+| `enter_evaluations_grade` | CHAR(1) | NULL | 进入评估等级：A/B/C/D |
 | `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
 | `updated_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
 
@@ -28,6 +30,8 @@ interface Project {
   company_name: string;
   type: 'customer' | 'supplier';
   stage: number;
+  enter_evaluations_total_score?: number; // 进入评估总分
+  enter_evaluations_grade?: 'A' | 'B' | 'C' | 'D'; // 进入评估等级
   created_at?: Date;
   updated_at?: Date;
 }

@@ -9,7 +9,7 @@ export class CustomerEnterEvaluationService {
       SELECT project_id, enterprise_type, paid_in_capital, business_qualification, 
              tax_situation, financial_status, social_security_payment, legal_disputes, 
              product_standard_compliance, market_inquiry, property_rights, 
-             total_score, grade, created_at, updated_at 
+             created_at, updated_at 
       FROM customer_enter_evaluations 
       WHERE project_id = ?
     `;
@@ -55,36 +55,61 @@ export class CustomerEnterEvaluationService {
 
     const grade = calculateGrade(totalScore);
 
-    // 使用 ON DUPLICATE KEY UPDATE 进行upsert操作
-    const upsertQuery = `
-      INSERT INTO customer_enter_evaluations (
+    // 开始事务
+    const connection = await pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      
+      // 1. 插入或更新评估记录
+      const upsertEvaluationQuery = `
+        INSERT INTO customer_enter_evaluations (
+          project_id, enterprise_type, paid_in_capital, business_qualification,
+          tax_situation, financial_status, social_security_payment, legal_disputes,
+          product_standard_compliance, market_inquiry, property_rights
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+          enterprise_type = VALUES(enterprise_type),
+          paid_in_capital = VALUES(paid_in_capital),
+          business_qualification = VALUES(business_qualification),
+          tax_situation = VALUES(tax_situation),
+          financial_status = VALUES(financial_status),
+          social_security_payment = VALUES(social_security_payment),
+          legal_disputes = VALUES(legal_disputes),
+          product_standard_compliance = VALUES(product_standard_compliance),
+          market_inquiry = VALUES(market_inquiry),
+          property_rights = VALUES(property_rights),
+          updated_at = CURRENT_TIMESTAMP
+      `;
+      
+      await connection.execute<ResultSetHeader>(upsertEvaluationQuery, [
         project_id, enterprise_type, paid_in_capital, business_qualification,
         tax_situation, financial_status, social_security_payment, legal_disputes,
-        product_standard_compliance, market_inquiry, property_rights, total_score, grade
-      )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON DUPLICATE KEY UPDATE
-        enterprise_type = VALUES(enterprise_type),
-        paid_in_capital = VALUES(paid_in_capital),
-        business_qualification = VALUES(business_qualification),
-        tax_situation = VALUES(tax_situation),
-        financial_status = VALUES(financial_status),
-        social_security_payment = VALUES(social_security_payment),
-        legal_disputes = VALUES(legal_disputes),
-        product_standard_compliance = VALUES(product_standard_compliance),
-        market_inquiry = VALUES(market_inquiry),
-        property_rights = VALUES(property_rights),
-        total_score = VALUES(total_score),
-        grade = VALUES(grade),
-        updated_at = CURRENT_TIMESTAMP
-    `;
-    
-    await pool.execute<ResultSetHeader>(upsertQuery, [
-      project_id, enterprise_type, paid_in_capital, business_qualification,
-      tax_situation, financial_status, social_security_payment, legal_disputes,
-      product_standard_compliance, market_inquiry, property_rights,
-      totalScore, grade
-    ]);
+        product_standard_compliance, market_inquiry, property_rights
+      ]);
+      
+      // 2. 更新projects表中的总分和等级
+      const updateProjectQuery = `
+        UPDATE projects 
+        SET enter_evaluations_total_score = ?, 
+            enter_evaluations_grade = ?, 
+            updated_at = CURRENT_TIMESTAMP 
+        WHERE project_id = ?
+      `;
+      
+      await connection.execute<ResultSetHeader>(updateProjectQuery, [totalScore, grade, project_id]);
+      
+      // 提交事务
+      await connection.commit();
+      
+    } catch (error) {
+      // 回滚事务
+      await connection.rollback();
+      throw error;
+    } finally {
+      // 释放连接
+      connection.release();
+    }
     
     // 返回更新后的评估记录
     const updatedEvaluation = await this.getByProjectId(project_id);

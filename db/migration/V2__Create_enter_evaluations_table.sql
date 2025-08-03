@@ -12,8 +12,6 @@ CREATE TABLE customer_enter_evaluations (
     product_standard_compliance INT COMMENT '产品标准合规评分',
     market_inquiry INT COMMENT '市场询价评分',
     property_rights INT COMMENT '财产权利评分',
-    total_score INT COMMENT '总分',
-    grade CHAR(1) COMMENT '等级：A/B/C/D',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     
