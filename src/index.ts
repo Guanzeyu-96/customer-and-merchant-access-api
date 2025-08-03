@@ -25,7 +25,9 @@ app.get('/', (req, res) => {
     endpoints: {
       'GET /api/projects': '获取项目列表',
       'GET /api/projects/:id': '获取单个项目',
-      'POST /api/projects': '创建新项目'
+      'POST /api/projects': '创建新项目',
+      'GET /api/customer-enter-evaluations/:project_id': '根据project_id获取客户进入评估记录',
+      'POST /api/customer-enter-evaluations': 'Upsert客户进入评估记录（插入或更新）'
     }
   });
 });
