@@ -49,3 +49,21 @@ npm install
 # 清空数据库（危险操作！）
 ./auto/migrate-clean
 ```
+
+## 项目结构
+
+```
+src/
+├── config/
+│   └── database.ts          # 数据库配置和连接池
+├── models/
+│   └── Project.ts           # Project数据模型和接口定义
+├── services/
+│   └── ProjectService.ts    # 数据访问层，处理数据库操作
+├── controllers/  
+│   └── ProjectController.ts # 控制器层，处理HTTP请求响应
+├── routes/
+│   ├── index.ts            # 主路由文件
+│   └── projectRoutes.ts    # Project相关路由
+└── index.ts                # 应用入口文件
+```
