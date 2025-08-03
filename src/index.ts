@@ -26,8 +26,10 @@ app.get('/', (req, res) => {
       'GET /api/projects': '获取项目列表',
       'GET /api/projects/:id': '获取单个项目',
       'POST /api/projects': '创建新项目',
+      'PUT /api/projects/:id/evaluation-score': '更新项目的评估总分和等级',
       'GET /api/customer-enter-evaluations/:project_id': '根据project_id获取客户进入评估记录',
-      'POST /api/customer-enter-evaluations': 'Upsert客户进入评估记录（插入或更新）'
+      'POST /api/customer-enter-evaluations': 'Upsert客户进入评估记录（插入或更新）',
+      'POST /api/customer-enter-evaluations/evaluate/:project_id': '计算项目评估总分和等级'
     }
   });
 });

@@ -92,4 +92,27 @@ export class ProjectService {
     
     return createdProject;
   }
+  
+  // 更新项目的评估总分和等级
+  static async updateEnterEvaluationScoreAndGrade(projectId: number, totalScore: number, grade: 'A' | 'B' | 'C' | 'D'): Promise<Project | null> {
+    // 先检查项目是否存在
+    const existingProject = await this.getProjectById(projectId);
+    if (!existingProject) {
+      return null;
+    }
+    
+    const query = `
+      UPDATE projects 
+      SET enter_evaluations_total_score = ?, 
+          enter_evaluations_grade = ?, 
+          updated_at = CURRENT_TIMESTAMP 
+      WHERE project_id = ?
+    `;
+    
+    await pool.execute<ResultSetHeader>(query, [totalScore, grade, projectId]);
+    
+    // 返回更新后的项目
+    const updatedProject = await this.getProjectById(projectId);
+    return updatedProject;
+  }
 }

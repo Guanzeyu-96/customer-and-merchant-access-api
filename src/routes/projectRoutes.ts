@@ -12,4 +12,7 @@ router.get('/:id', ProjectController.getProjectById);
 // POST /api/projects - 创建新项目
 router.post('/', ProjectController.createProject);
 
+// PUT /api/projects/:id/enter-evaluation-score - 更新项目的评估总分和等级
+router.put('/:id/enter-evaluation-score', ProjectController.updateEnterEvaluationScore);
+
 export default router;

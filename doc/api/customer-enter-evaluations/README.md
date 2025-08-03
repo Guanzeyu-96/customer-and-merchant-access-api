@@ -49,7 +49,8 @@
 | 方法 | 路径 | 描述 | 文档链接 |
 |------|------|------|----------|
 | GET | `/api/customer-enter-evaluations/:project_id` | 根据项目ID获取评估记录 | [详情](./customer-enter-evaluations.md#get-customer-enter-evaluation-by-project-id) |
-| POST | `/api/customer-enter-evaluations` | 创建或更新评估记录 | [详情](./customer-enter-evaluations.md#upsert-customer-enter-evaluation) |
+| POST | `/api/customer-enter-evaluations` | 创建或更新评估记录 | [详情](./customer-enter-evaluations.md#post-api-customer-enter-evaluations) |
+| POST | `/api/customer-enter-evaluations/evaluate/:project_id` | 计算项目评估总分和等级 | [详情](./customer-enter-evaluations.md#post-api-customer-enter-evaluations-evaluate-project_id) |
 
 ## 数据模型
 

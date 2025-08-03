@@ -153,6 +153,71 @@ curl -X POST 'http://localhost:3000/api/customer-enter-evaluations' \
      }'
 ```
 
+## POST /api/customer-enter-evaluations/evaluate/:project_id
+
+根据项目ID计算评估总分和等级。
+
+- **URL**: `/api/customer-enter-evaluations/evaluate/:project_id`
+- **Method**: `POST`
+- **URL参数**:
+  - `project_id`: 项目ID
+
+### 成功响应
+
+- **状态码**: `200 OK`
+- **响应内容**:
+  ```json
+  {
+    "success": true,
+    "data": {
+      "project_id": 1,
+      "total_score": 75,
+      "grade": "B"
+    }
+  }
+  ```
+
+### 错误响应
+
+#### 项目不存在 (404)
+```json
+{
+  "success": false,
+  "message": "Project not found with the specified project_id"
+}
+```
+
+#### 评估数据不存在 (404)
+```json
+{
+  "success": false,
+  "message": "Evaluation data not found for this project"
+}
+```
+
+#### 无效的项目ID (400)
+```json
+{
+  "success": false,
+  "message": "Invalid project ID"
+}
+```
+
+### 示例请求
+
+```bash
+curl -X POST 'http://localhost:3000/api/customer-enter-evaluations/evaluate/1'
+```
+
+### 业务逻辑
+
+该端点执行以下步骤：
+
+1. **获取评估数据**: 从 `customer_enter_evaluations` 表中根据 `project_id` 获取所有评分字段
+2. **计算总分**: 将所有评分字段相加（空值按0计算）
+3. **计算等级**: 根据总分计算对应等级
+4. **返回结果**: 返回项目ID、总分和等级
+
 ## 业务逻辑说明
 
 ### 评分计算

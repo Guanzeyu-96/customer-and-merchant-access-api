@@ -80,4 +80,51 @@ export class CustomerEnterEvaluationController {
       });
     }
   }
+
+  // POST /api/customer-enter-evaluations/evaluate/:project_id
+  static async evaluateByProjectId(req: Request, res: Response): Promise<void> {
+    try {
+      const projectId = parseInt(req.params.project_id);
+      
+      if (isNaN(projectId)) {
+        res.status(400).json({
+          success: false,
+          message: 'Invalid project ID'
+        });
+        return;
+      }
+
+      // 验证项目是否存在
+      const projectExists = await CustomerEnterEvaluationService.validateProjectExists(projectId);
+      if (!projectExists) {
+        res.status(404).json({
+          success: false,
+          message: 'Project not found with the specified project_id'
+        });
+        return;
+      }
+
+      const evaluationResult = await CustomerEnterEvaluationService.evaluate(projectId);
+      
+      if (!evaluationResult) {
+        res.status(404).json({
+          success: false,
+          message: 'Evaluation data not found for this project'
+        });
+        return;
+      }
+
+      res.json({
+        success: true,
+        data: evaluationResult
+      });
+    } catch (error) {
+      console.error('Error evaluating project:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Internal server error',
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  }
 }

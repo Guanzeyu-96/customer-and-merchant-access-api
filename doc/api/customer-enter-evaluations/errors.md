@@ -67,6 +67,14 @@
 }
 ```
 
+#### 评估数据不存在（evaluate端点）
+```json
+{
+  "success": false,
+  "message": "Evaluation data not found for this project"
+}
+```
+
 #### 项目不存在
 ```json
 {

@@ -29,3 +29,8 @@ export interface ProjectQueryParams {
   stage?: number;
   company_name?: string;
 }
+
+export interface UpdateEvaluationScoreRequest {
+  total_score: number;
+  grade: 'A' | 'B' | 'C' | 'D';
+}

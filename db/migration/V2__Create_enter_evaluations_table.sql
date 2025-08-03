@@ -16,10 +16,5 @@ CREATE TABLE customer_enter_evaluations (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     
     -- 添加外键约束
-    FOREIGN KEY (project_id) REFERENCES projects(project_id) ON DELETE CASCADE ON UPDATE CASCADE,
-    
-    -- 添加索引
-    INDEX idx_project_id (project_id),
-    INDEX idx_grade (grade),
-    INDEX idx_total_score (total_score)
+    FOREIGN KEY (project_id) REFERENCES projects(project_id) ON DELETE CASCADE ON UPDATE CASCADE  
 );

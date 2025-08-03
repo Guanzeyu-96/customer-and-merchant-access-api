@@ -52,6 +52,7 @@
 | GET | `/api/projects` | 获取项目列表 | [详情](./projects.md#get-projects) |
 | GET | `/api/projects/:id` | 获取单个项目 | [详情](./projects.md#get-project-by-id) |
 | POST | `/api/projects` | 创建新项目 | [详情](./projects.md#create-project) |
+| PUT | `/api/projects/:id/enter-evaluation-score` | 更新项目评估分数和等级 | [详情](./projects.md#update-enter-evaluation-score) |
 
 ## 数据模型
 

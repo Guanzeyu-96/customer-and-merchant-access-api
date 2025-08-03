@@ -9,4 +9,7 @@ router.get('/:project_id', CustomerEnterEvaluationController.getByProjectId);
 // POST /api/customer-enter-evaluations - Upsert评估记录
 router.post('/', CustomerEnterEvaluationController.upsertEvaluation);
 
+// POST /api/customer-enter-evaluations/evaluate/:project_id - 计算项目评估总分和等级
+router.post('/evaluate/:project_id', CustomerEnterEvaluationController.evaluateByProjectId);
+
 export default router;
