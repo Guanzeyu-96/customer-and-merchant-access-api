@@ -1,7 +1,10 @@
 -- 创建项目流程表
 CREATE TABLE projects (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    project_id INT NOT NULL PRIMARY KEY COMMENT '项目ID',
     name VARCHAR(255) NOT NULL COMMENT '项目名称',
+    chain_info VARCHAR(255) NOT NULL COMMENT '项目链条',
+    agent VARCHAR(255) NOT NULL COMMENT '经办人',
+    company_name VARCHAR(255) NOT NULL COMMENT '企业名称',
     type ENUM('customer', 'supplier') NOT NULL COMMENT '项目类型：客户或供应商',
     stage INT NOT NULL DEFAULT 0 COMMENT '当前项目流程进度，init为0',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
